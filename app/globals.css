@@ -1,32 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --matrix-green: #00ff41;
-  --matrix-mid: #00cc33;
-  --matrix-dark: #003300;
-  --bg: #0a0a0a;
-}
-
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #00ff41 #111;
-}
-
-*::-webkit-scrollbar {
-  width: 5px;
-}
-
-*::-webkit-scrollbar-track {
-  background: #111;
-}
-
-*::-webkit-scrollbar-thumb {
-  background-color: #00cc33;
-  border-radius: 3px;
+  --bg: #0b0d10;
+  --surface: #12151a;
+  --border: #1f242c;
+  --text: #e6e8eb;
+  --muted: #9aa3ad;
+  --accent: #4ade80;
 }
 
 html {
@@ -34,93 +16,71 @@ html {
 }
 
 body {
-  background-color: #0a0a0a;
-  color: #c9d1d9;
-  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  background-color: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-::selection {
-  background: rgba(0, 255, 65, 0.2);
-  color: #00ff41;
-}
-
-/* Glow utilities */
-.glow-green {
-  text-shadow: 0 0 8px #00ff41, 0 0 16px #00ff41;
-}
-
-.glow-border {
-  box-shadow: 0 0 8px rgba(0, 255, 65, 0.3), inset 0 0 8px rgba(0, 255, 65, 0.05);
-}
-
-.glow-border:hover {
-  box-shadow: 0 0 16px rgba(0, 255, 65, 0.5), inset 0 0 16px rgba(0, 255, 65, 0.08);
-}
-
-/* Section fade in */
-.section-fade {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.section-fade.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Terminal cursor */
-.cursor::after {
-  content: '|';
-  animation: blink 1s step-end infinite;
-  color: #00ff41;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-/* Scanlines overlay */
-.scanlines::before {
-  content: '';
+/* Subtle engineering-grid backdrop */
+.grid-backdrop {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 0, 0, 0.03) 2px,
-    rgba(0, 0, 0, 0.03) 4px
-  );
+  inset: 0;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at top, black 10%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at top, black 10%, transparent 70%);
 }
 
-/* Card style */
+::selection {
+  background: rgba(74, 222, 128, 0.25);
+  color: #fff;
+}
+
 .card {
-  background: #111111;
-  border: 1px solid #1a1a1a;
-  border-radius: 8px;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.2s ease;
 }
 
 .card:hover {
-  border-color: rgba(0, 255, 65, 0.4);
-  box-shadow: 0 0 20px rgba(0, 255, 65, 0.08);
+  border-color: #2c333d;
 }
 
-/* Tag/badge */
 .tag {
-  background: rgba(0, 255, 65, 0.08);
-  border: 1px solid rgba(0, 255, 65, 0.2);
-  color: #00cc33;
-  padding: 2px 10px;
-  border-radius: 4px;
-  font-size: 0.72rem;
-  font-family: 'JetBrains Mono', monospace;
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  color: #c4cad1;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+}
+
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Gentle fade-up on load; pure CSS so content never depends on JS to appear */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  animation: fadeUp 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; }
+  html { scroll-behavior: auto; }
 }

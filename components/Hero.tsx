@@ -1,118 +1,81 @@
-"use client";
+import Image from "next/image";
+import Reveal from "./Reveal";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-
-const roles = [
-  "Software Engineer",
-  "AI Integration Specialist",
-  "System Architect",
-  "Open Source Contributor",
+const stats = [
+  { value: "3+", label: "Years in industry" },
+  { value: "SWE II", label: "at Attentive" },
+  { value: "3.992", label: "GPA, UC Irvine CS" },
 ];
 
 export default function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayed, setDisplayed] = useState("");
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    const current = roles[roleIndex];
-    let timeout: ReturnType<typeof setTimeout>;
-
-    if (!deleting && displayed.length < current.length) {
-      timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 65);
-    } else if (!deleting && displayed.length === current.length) {
-      timeout = setTimeout(() => setDeleting(true), 2200);
-    } else if (deleting && displayed.length > 0) {
-      timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 35);
-    } else if (deleting && displayed.length === 0) {
-      setDeleting(false);
-      setRoleIndex((i) => (i + 1) % roles.length);
-    }
-
-    return () => clearTimeout(timeout);
-  }, [displayed, deleting, roleIndex]);
-
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.9, ease: "easeOut" }}
-      className="w-full"
-    >
-      {/* Terminal prompt line */}
-      <p className="text-[#888] text-sm mb-4 tracking-widest text-center lg:text-left">
-        <span className="text-[#00ff41]">guest@kian</span>
-        <span className="text-[#888]">:~$</span>{" "}
-        <span className="text-[#888]">whoami</span>
-      </p>
+    <section id="top" className="relative z-10 px-6 pt-32 pb-16 sm:pt-40 sm:pb-20">
+      <div className="max-w-5xl mx-auto grid md:grid-cols-[1fr,auto] gap-12 items-center">
+        <Reveal>
+          <p className="eyebrow mb-5">Software Engineer · Los Angeles</p>
+          <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-ink mb-6">
+            Kian Ranjbar
+          </h1>
+          <p className="text-lg sm:text-xl text-muted leading-relaxed max-w-2xl mb-9">
+            I build reliable software end to end: distributed backend services, data
+            infrastructure, AI-powered workflows, and the web interfaces people actually use.
+          </p>
 
-      {/* Name */}
-      <h1 className="text-5xl sm:text-7xl font-bold mb-4 tracking-tight text-center lg:text-left">
-        <span className="text-[#e6edf3]">Kian </span>
-        <span className="text-[#00ff41] glow-green">Ranjbar</span>
-      </h1>
-
-      {/* Typewriter role */}
-      <div className="text-xl sm:text-2xl text-[#888] mb-8 h-8 flex items-center justify-center lg:justify-start gap-1">
-        <span className="text-[#00cc33]">&gt;&nbsp;</span>
-        <span className="text-[#c9d1d9]">{displayed}</span>
-        <span className="animate-blink text-[#00ff41] font-thin">|</span>
-      </div>
-
-      {/* Short bio */}
-      <p className="text-[#666] text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-10 leading-relaxed text-center lg:text-left">
-        Building products that scale — from AI-powered workflows to polished
-        user experiences. Based in{" "}
-        <span className="text-[#00cc33]">Los Angeles</span>.
-      </p>
-
-      {/* CTA buttons */}
-      <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
-        <a
-          href="#experience"
-          className="bg-[#00ff41] text-[#0a0a0a] font-bold px-6 py-3 rounded text-sm tracking-wider hover:bg-[#00cc33] transition-colors"
-        >
-          View My Work
-        </a>
-        <a
-          href="#contact"
-          className="border border-[#00ff41]/50 text-[#00ff41] px-6 py-3 rounded text-sm tracking-wider hover:bg-[#00ff41]/10 transition-colors"
-        >
-          Get In Touch
-        </a>
-        <a
-          href="https://linkedin.com/in/kian-ranjbar-12685a20a"
-          target="_blank"
-          rel="noreferrer"
-          className="border border-[#333] text-[#888] px-6 py-3 rounded text-sm tracking-wider hover:border-[#555] hover:text-[#aaa] transition-colors"
-        >
-          LinkedIn
-        </a>
-      </div>
-
-      {/* Stats row */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.8 }}
-        className="mt-16 flex flex-wrap justify-center lg:justify-start gap-10 text-center lg:text-left"
-      >
-        {[
-          { value: "3+", label: "Years Professional Exp." },
-          { value: "3.992", label: "GPA @ UCI" },
-          { value: "SWE II", label: "@ Attentive" },
-        ].map((s) => (
-          <div key={s.label} className="flex flex-col gap-1">
-            <span className="text-[#00ff41] text-2xl font-bold glow-green">
-              {s.value}
-            </span>
-            <span className="text-[#888] text-xs tracking-wider uppercase">
-              {s.label}
-            </span>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="#experience"
+              className="bg-accent text-bg font-medium px-5 py-2.5 rounded-lg text-sm hover:bg-accent/90 transition-colors"
+            >
+              View experience
+            </a>
+            <a
+              href="#contact"
+              className="border border-line text-ink px-5 py-2.5 rounded-lg text-sm hover:border-muted/60 transition-colors"
+            >
+              Get in touch
+            </a>
+            <a
+              href="https://linkedin.com/in/kian-ranjbar-12685a20a"
+              target="_blank"
+              rel="noreferrer"
+              className="border border-line text-muted px-5 py-2.5 rounded-lg text-sm hover:text-ink hover:border-muted/60 transition-colors"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/kfr7"
+              target="_blank"
+              rel="noreferrer"
+              className="border border-line text-muted px-5 py-2.5 rounded-lg text-sm hover:text-ink hover:border-muted/60 transition-colors"
+            >
+              GitHub
+            </a>
           </div>
-        ))}
-      </motion.div>
-    </motion.div>
+
+          <dl className="mt-12 grid grid-cols-3 max-w-lg gap-6">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="font-mono text-xl sm:text-2xl text-ink">{s.value}</dd>
+                <dd className="text-xs text-muted mt-1">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+
+        <Reveal delay={0.1} className="mx-auto md:mx-0 order-first md:order-none">
+          <div className="w-40 h-40 sm:w-64 sm:h-64 rounded-2xl overflow-hidden border border-line">
+            <Image
+              src="/headshot.jpeg"
+              alt="Kian Ranjbar"
+              width={512}
+              height={512}
+              className="w-full h-full object-cover"
+              priority
+            />
+          </div>
+        </Reveal>
+      </div>
+    </section>
   );
 }
